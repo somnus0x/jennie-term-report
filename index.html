@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-<meta name="theme-color" content="#0E1733" />
-<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#FBE5EA" />
+<meta name="color-scheme" content="light" />
 
-<title>Jennie's Term Report — Initia Elementary</title>
-<meta name="description" content="A soulbound on-chain reputation card for the Initia ecosystem. Each rollup is a school subject, your wallet is the student, Sensei Jennie grades the term." />
+<title>Jennie 졸업앨범 · Initia Elementary</title>
+<meta name="description" content="졸업앨범. A soulbound on-chain graduation album for the Initia ecosystem. Each rollup is a class subject, your wallet is the student, 선생님 Jennie signs your album." />
 
 <!-- Open Graph / Twitter -->
-<meta property="og:title" content="Jennie's Term Report — Initia Elementary" />
-<meta property="og:description" content="A soulbound on-chain reputation card for the Initia ecosystem. Each rollup is a school subject. Your wallet is the student. Sensei Jennie grades the term." />
+<meta property="og:title" content="Jennie 졸업앨범 · Initia Elementary" />
+<meta property="og:description" content="졸업앨범. A soulbound on-chain graduation album for the Initia ecosystem. Each rollup is a class subject. Your wallet is the student. 제니 선생님 stamps your album." />
 <meta property="og:type" content="website" />
 <meta property="og:image" content="/og.svg" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Jennie's Term Report — Initia Elementary" />
-<meta name="twitter:description" content="Soulbound · ERC-1155 · Initia L1 — your onchain gakuryoku, sealed by Sensei Jennie." />
+<meta name="twitter:title" content="Jennie 졸업앨범 · Initia Elementary" />
+<meta name="twitter:description" content="소울바운드 · ERC-1155 · Initia L1 — 너의 학력, 제니 선생님이 채점한 졸업앨범." />
 <meta name="twitter:image" content="/og.svg" />
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -25,33 +25,33 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="preconnect" href="https://unpkg.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=VT323&family=JetBrains+Mono:wght@400;500&family=Zen+Kurenaido&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=Gaegu:wght@400;700&family=VT323&family=JetBrains+Mono:wght@400;500&family=Zen+Kurenaido&display=swap" rel="stylesheet" />
 
 <link rel="stylesheet" href="styles.css" />
 <link rel="stylesheet" href="card.css" />
+<link rel="stylesheet" href="chat.css" />
 
 <style>
   /* boot screen — visible until React mounts */
   #boot {
     position: fixed; inset: 0;
     display: grid; place-items: center;
-    background: radial-gradient(ellipse 80% 60% at 50% 40%, #2a1d12 0%, #14100c 60%, #0a0805 100%);
-    color: #FAF6EC;
-    font-family: 'VT323', 'Courier New', monospace;
-    font-size: 22px;
-    letter-spacing: 0.06em;
+    background: linear-gradient(160deg, #FBE5EA 0%, #EFE2F0 50%, #DEE8F4 100%);
+    color: #2A2840;
+    font-family: 'Jua', system-ui, sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.005em;
     z-index: 9999;
     transition: opacity .35s ease;
   }
   #boot.is-mounted { opacity: 0; pointer-events: none; }
-  #boot .dot { color: #E9B949; animation: bdot 1.2s steps(4, end) infinite; }
-  @keyframes bdot { 0%{content:''} 25%{content:'.'} 50%{content:'..'} 75%{content:'...'} }
-  #boot .dot::after { content: '...'; }
+  #boot .dot::after { content: '...'; color: #E68799; animation: bdot 1.4s steps(4, end) infinite; }
+  @keyframes bdot { 0%{content:''} 33%{content:'.'} 66%{content:'..'} 100%{content:'...'} }
   @media (prefers-reduced-motion: reduce) { #boot { transition: none; } }
 </style>
 </head>
 <body>
-<div id="boot"><span>採点中<span class="dot"></span></span></div>
+<div id="boot"><span>채점 중<span class="dot"></span></span></div>
 <div id="root"></div>
 
 <!-- React + Babel -->
@@ -59,9 +59,22 @@
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 
+<script>
+  /* Drop the real Jennie pic in this directory and the component will use it.
+     Filename = `jennie.png` (idle) — required.
+     Optional: `jennie-magical.png`, `jennie-baby.png`.
+     If a file is missing the pixel-art fallback renders automatically. */
+  window.JENNIE_ASSETS = {
+    idle:    '/jennie.png',
+    magical: '/jennie-magical.png',
+    baby:    '/jennie-baby.png',
+  };
+</script>
+
 <script type="text/babel" src="tweaks-panel.jsx"></script>
 <script type="text/babel" src="jennie.jsx"></script>
 <script type="text/babel" src="card.jsx"></script>
+<script type="text/babel" src="chat.jsx"></script>
 <script type="text/babel" src="app.jsx"></script>
 
 <script>

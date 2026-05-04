@@ -23,61 +23,63 @@ const JENNIE_PALETTE = {
   S: '#FFFFFF',  // white sparkle
 };
 
-// 16x16 grid of Jennie. Two variants: idle and magical (S-rank, with crystal ball + hat).
+// 16x16 Jennie — matches the canonical reference:
+//   full black mask, big dot eyes with sparkle, pink tongue, gold bell on red collar
+// Variants: idle, magical (S-rank: gold crown + cyan glow), baby (smaller, no collar)
 const JENNIE_IDLE = [
-  '................',
-  '................',
-  '....KK....KK....',
-  '...KKKK..KKKK...',
-  '...KWWK..KWWK...',
-  '..KWWWWWWWWWWK..',
-  '..KWWKWWWWKWWK..',
-  '..KWWWWPPWWWWK..',
-  '..KWWWPPPPWWWK..',
-  '...KWWWWWWWWK...',
-  '...KRRRRRRRRK...',
-  '...KWTTWWTTWK...',
-  '...KWTTWWTTWK...',
-  '....KKKK.KKKK...',
-  '................',
-  '................',
+  '..KK......KK....',
+  '.KKKK....KKKK...',
+  'KKKKKKKKKKKKKKKK',
+  'KKKKKKKKKKKKKKKK',
+  'KKKKKKKKKKKKKKKK',
+  'KKKWSKKKKKKWSKKK',
+  'KKKWWKKKKKKWWKKK',
+  'KKKKKKKKKKKKKKKK',
+  'KWWWWWWWWWWWWWWK',
+  'KWPWWWWKKWWWWPWK',
+  'KWWWPPPPPPPPWWWK',
+  'KKWWWWWWWWWWWWKK',
+  'TKWWWWWWWWWWWWKT',
+  'TTRRRRRGGGRRRRTT',
+  'TTTWWWWWWWWWWTTT',
+  'TTTTTTTTTTTTTTTT',
 ];
 
 const JENNIE_MAGICAL = [
-  '......GGGG......',
-  '.....GG..GG.....',
-  '....KK....KK....',
-  '...KKKK..KKKK...',
-  '...KWWK..KWWK...',
-  '..KWWWWWWWWWWK..',
-  '..KWWKWWWWKWWK..',
-  '..KWWWWPPWWWWK..',
-  '..KWWWPPPPWWWK..',
-  'C..KWWWWWWWWK..C',
-  'CC.KRRRRRRRRK.CC',
-  'CCCKWTTWWTTWKCCC',
-  '.CCKWTTWWTTWKCC.',
-  '..CKKKK.CKKKKC..',
-  '...CCC.CCC.CC...',
-  '....CCCCCCCC....',
+  '..GG..GGGG..GG..',
+  '.GSGGGSSSSGGGSG.',
+  'KKKKKKKKKKKKKKKK',
+  'KKKKKKKKKKKKKKKK',
+  'KKKKKKKKKKKKKKKK',
+  'KKKWSKKKKKKWSKKK',
+  'KKKWWKKKKKKWWKKK',
+  'KKKKKKKKKKKKKKKK',
+  'KWWWWWWWWWWWWWWK',
+  'KWPWWWWKKWWWWPWK',
+  'KWWWPPPPPPPPWWWK',
+  'CKWWWWWWWWWWWWKC',
+  'CCKWWWWWWWWWWWKC',
+  'CCRRRRRRGGGRRRCC',
+  'CCCWWWWWWWWWWCCC',
+  '.CCCCCCCCCCCCCC.',
 ];
 
 const JENNIE_BABY = [
   '................',
-  '................',
-  '................',
-  '....KK....KK....',
-  '...KWWK..KWWK...',
-  '..KWWWWWWWWWWK..',
-  '..KWWKWWWWKWWK..',
-  '..KWWWWPPWWWWK..',
-  '...KWWWWWWWWK...',
-  '...KWTTWWTTWK...',
-  '...KWTTWWTTWK...',
-  '....KKKK.KKKK...',
-  '................',
-  '................',
-  '................',
+  '..KK......KK....',
+  '.KKKK....KKKK...',
+  'KKKKKKKKKKKKKKKK',
+  'KKKKKKKKKKKKKKKK',
+  'KKKWSKKKKKKWSKKK',
+  'KKKWWKKKKKKWWKKK',
+  'KKKKKKKKKKKKKKKK',
+  'KWWWWWWWWWWWWWWK',
+  'KWPWWWWKKWWWWPWK',
+  'KWWWWPPPPPPWWWWK',
+  'KKWWWWWWWWWWWWKK',
+  '.KWWWWWWWWWWWWK.',
+  '.TWWWWWWWWWWWWT.',
+  '..TTTTTTTTTTTTT.',
   '................',
 ];
 
@@ -103,8 +105,10 @@ function Jennie({ size = 64, variant = 'idle', float = false }) {
   const shadows = React.useMemo(() => pixelArtToShadows(grid, scale), [variant, scale]);
 
   const realAsset = (typeof window !== 'undefined' && window.JENNIE_ASSETS && window.JENNIE_ASSETS[variant]) || null;
+  const [assetFailed, setAssetFailed] = React.useState(false);
 
-  if (realAsset) {
+  // raster mode: swap to <img> if the asset URL is set AND it loads
+  if (realAsset && !assetFailed) {
     return (
       <img
         className={`jennie ${float ? 'jennie-float' : ''}`}
@@ -112,7 +116,8 @@ function Jennie({ size = 64, variant = 'idle', float = false }) {
         width={actualSize}
         height={actualSize}
         alt={`Jennie · ${variant}`}
-        style={{ imageRendering: 'pixelated', display: 'block' }}
+        onError={() => setAssetFailed(true)}
+        style={{ imageRendering: 'pixelated', display: 'block', objectFit: 'contain' }}
       />
     );
   }
