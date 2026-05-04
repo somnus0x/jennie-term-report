@@ -1,0 +1,17 @@
+{
+  "name": "jennie-term-report",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Jennie's Term Report — Initia onchain reputation card design prototype",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "compression": "^1.7.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
